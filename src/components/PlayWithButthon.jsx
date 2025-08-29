@@ -5,13 +5,13 @@ import Button from "./button";
 
 const PlayWithButthon = () => {
     // const handleclick = () => console.log('button Clicked');
-    const [alervisible, setAlerVisible] = useState(false)
+    const [alertvisible, setAlertVisible] = useState(false)
     return (
         <div>
-            {alervisible && (
-                <Alert color="success">You have clicked the button</Alert>
+            {alertvisible && (
+                <Alert color="success" onClose={() => setAlertVisible(false)}>You have clicked the button</Alert>
             )}
-            <Button handleclick={setAlerVisible}>Click Me</Button>
+            <Button className='font-bold text-red' handleclick={setAlertVisible}>Click Me</Button>
         </div>
     );
 };
