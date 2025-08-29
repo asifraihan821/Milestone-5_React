@@ -1,15 +1,18 @@
 import './App.css'
-import FirstComponent from './components/FirstComponent';
-import List from './components/List';
+import Button from './components/button';
+
+
 
 function App() {
-  const fruits = ['apple', 'Banana', 'Orange', 'grapes', 'Mango','PineApple'];
-  const city = ['india','bangladesh','srilanka','newZealand']
+  const handleclick = () => console.log('button clicked');
+
+  
   return (
     <>
-     <FirstComponent></FirstComponent>
+     {/* <FirstComponent></FirstComponent>
      <List items={fruits} heading = 'Fruits'></List>
-     <List items={city} heading = 'Cities'></List>
+     <List items={city} heading = 'Cities'></List> */}
+     <Button handleclick={handleclick} color='info' >My button</Button>
     </>
   )
 }
