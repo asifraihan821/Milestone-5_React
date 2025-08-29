@@ -1,18 +1,36 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const Person = () => {
-    const [person, setPerson] = useState("");
-    const [visible, setVisible] = useState(false);
+    const personObj = {
+        firstName : "afs",
+        lastName : "asdf",
+        email : "mail@example.com",
+        address:{
+            city:'mirpur',
+            state: 'Dhaka'
+        }
+    }
+    const [person, setPerson] = useState(personObj);
     // state variables stores data serially not in block 
 
 
     const handleClick = () => {
-        setPerson("Asif");
-        // console.log(person);
+        const newPerson = {
+            ...person,firstName:'John',
+            lastName: 'Doe',
+            address: {
+                ...person.address, city: 'dhanmondi'
+            }
+        };
+        setPerson(newPerson)
     }
-    console.log(person)
     return (
         <div>
+            <h1>{person.firstName}
+                {person.lastName}
+                {person.email}
+            </h1>
+            <p>{person.address.city} {person.address.state}</p>
             <button onClick={handleClick} className='px-3 py-2 bg-blue-500 text-whhite rounded-sm m-5'>Click Me</button>
         </div>
     );
