@@ -1,7 +1,5 @@
 import './App.css'
-import Person from './components/Person';
-import PlayWithButthon from './components/PlayWithButthon';
-
+import Skills from './components/Skills';
 
 
 function App() {
@@ -11,7 +9,8 @@ function App() {
     <Button handleclick={handleclick} color='info' >My button</Button> */}
 
     {/* <PlayWithButthon></PlayWithButthon> */}
-    <Person></Person>
+    {/* <Person></Person> */}
+    <Skills></Skills>
     </>
   )
 }
