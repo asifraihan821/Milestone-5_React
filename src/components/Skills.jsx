@@ -6,15 +6,11 @@ const Skills = () => {
     const handleSkills = () => {
         //setSkills([...skills, 'react','Django']);
 
-        // setSkills(skills.filter((item) => item != 'React'));
-
-        setSkills(skills.map(item => item == 'Javascript'? item = 'react': item))
-
         // for removing item
         // setSkills(skills.filter((item) => item != 'Python'));
 
         //for updating item
-        // setSkills(skills.map(item => item == 'Javascript'? item = 'React': item));
+        setSkills(skills.map(item => item == 'Javascript'? item = 'React': item));
 
     }
     return (

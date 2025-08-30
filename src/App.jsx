@@ -1,17 +1,22 @@
+import { useState } from 'react'
 import './App.css'
-import Skills from './components/Skills';
+import Cart from './components/Cart'
+import Navbar from './components/Navbar'
+
+
 
 
 function App() {
-  return (
-    <>
-    {/* <Alert color='info'></Alert>
-    <Button handleclick={handleclick} color='info' >My button</Button> */}
+  const [cartItems, setCartItems] = useState(['pr1', 'pr2', 'p3','p4']);
 
-    {/* <PlayWithButthon></PlayWithButthon> */}
-    {/* <Person></Person> */}
-    <Skills></Skills>
-    </>
+  const handleProductRemove = (item) => {
+    setCartItems(cartItems.filter(product => product != item));
+  };
+  return (
+    <div>
+      <Navbar cartItemsCount={cartItems.length}></Navbar>
+      <Cart cartItems={cartItems} onClear={() => setCartItems([])} onRemove={handleProductRemove}></Cart>
+    </div>
   )
 }
 
