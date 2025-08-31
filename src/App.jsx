@@ -3,6 +3,7 @@ import './App.css'
 import Cart from './components/Cart'
 import Navbar from './components/Navbar'
 import APIFetch from './components/APIFetch';
+import Form from './components/Form';
 
 
 
@@ -17,7 +18,8 @@ function App() {
     <div>
       {/* <Navbar cartItemsCount={cartItems.length}></Navbar>
       <Cart cartItems={cartItems} onClear={() => setCartItems([])} onRemove={handleProductRemove}></Cart> */}
-    <APIFetch></APIFetch>
+    {/* <APIFetch></APIFetch> */}
+    <Form></Form>
     </div>
 
   )
