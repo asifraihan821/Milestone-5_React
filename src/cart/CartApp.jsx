@@ -28,13 +28,19 @@ const CartApp = () => {
      {/*Decrease quantity */}
 
     const DecreaseQuantity = (name) => {
-        setCart(cart.map((item) => item.name === name? {...item, quantity: item.quantity - 1}: item));
+        // filter korbe ki item jokhon 0 te cole asbe tokhon 0 bade ja ache tai debe to 0 bade jokhon kisui nei tkhn item ta remove hoi jabe
+        setCart(cart.map((item) => item.name === name? {...item, quantity: item.quantity - 1}: item).filter(item => item.quantity !=0)
+    );
     }
 
     {/* Remove item */}
     const DeleteItem = (name) => {
         setCart(cart.filter((item) => item.name != name));
     }
+
+    {/* total Price */}
+    // total er initial value 0 thakbe reduce array er each item er upor loop calabe then total er sathe runnig item er price ta jog krbe
+    const totalPrice = cart.reduce((total, item) => (total + item.quantity *item.price), 0);
 
     return (
         <div className='w-2/3 mx-auto bg-gray-100 rounded-lg p-6 shadow-md'>
@@ -58,7 +64,8 @@ const CartApp = () => {
                 {cart.map((item) => (
                     <div key={item.name} className='flex justify-between item-center bg-white rounded-md mb-5 px-3 py-2'>
                         <p>{item.name}</p>
-                        <p>{(item.price * item.quantity).toFixed(2)}</p>
+                        <p>{(item.price * item.quantity).toFixed(2)}</p> 
+                        {/* normally ami price nicchi  */}
 
                         <div className='flex bg-red-100 py-1 px-4 rounded-2xl'>
                             <button onClick={() => DecreaseQuantity(item.name)} className='bg-red-400 px-3 rounded'>-</button>
@@ -75,7 +82,7 @@ const CartApp = () => {
 
                 {/*Total price */}
                 <div className='font-bold text-lg '>
-                    Total Price : 100
+                    Total Price : {totalPrice.toFixed(2)}
                 </div>
             </div>
             ) : (
