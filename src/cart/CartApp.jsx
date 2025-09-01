@@ -20,6 +20,22 @@ const CartApp = () => {
         }
     }
 
+    { /*Increasing Items */} 
+
+    const IncreaseQuantity = (name) => {
+        setCart(cart.map((item) => item.name === name ? {...item,quantity: item.quantity + 1}: item));
+    }
+     {/*Decrease quantity */}
+
+    const DecreaseQuantity = (name) => {
+        setCart(cart.map((item) => item.name === name? {...item, quantity: item.quantity - 1}: item));
+    }
+
+    {/* Remove item */}
+    const DeleteItem = (name) => {
+        setCart(cart.filter((item) => item.name != name));
+    }
+
     return (
         <div className='w-2/3 mx-auto bg-gray-100 rounded-lg p-6 shadow-md'>
             {/* Add cart items  */}
@@ -45,12 +61,14 @@ const CartApp = () => {
                         <p>{(item.price * item.quantity).toFixed(2)}</p>
 
                         <div className='flex bg-red-100 py-1 px-4 rounded-2xl'>
-                            <button className='bg-red-400 px-3 rounded'>-</button>
+                            <button onClick={() => DecreaseQuantity(item.name)} className='bg-red-400 px-3 rounded'>-</button>
                             <span className='px-3'>{item.quantity}</span>
-                            <button className='bg-green-400 px-3 rounded'>+</button>
+                            <button onClick={() => IncreaseQuantity(item.name)} className='bg-green-400 px-3 rounded'>+</button>
                         </div>
 
-                        <button><Trash2 /></button>
+                        <div>
+                            <button onClick={() => DeleteItem(item.name)}> <Trash2 /></button>
+                        </div>
                     </div>
                 )
                 )}
