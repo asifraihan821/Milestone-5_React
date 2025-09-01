@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Trash2 } from 'lucide-react';
 
@@ -6,16 +6,19 @@ import { Trash2 } from 'lucide-react';
 const CartApp = () => {
 
     const {register, handleSubmit} = useForm();
+    const [cart, setCart] = useState([]);
     
     const addItem = (data) => {
-        console.log(data);
-    }
+        // adding item 
+        const existingItem = cart.find((item) => item.name === data.name);
 
-    const Cart = [
-        {name:'Laptop', price:35000},
-        {name:'Ipods', price:5600},
-        {name:'HeadPhones', price:6900}
-    ];
+        if (existingItem) {
+            setCart(cart.map((item) => item.name === data.name ? {...item, quantity: item.quantity + 1} : item))
+        }
+        else {
+            setCart([...cart, {name:data.name, price: parseFloat(data.price), quantity: 1}]);
+        }
+    }
 
     return (
         <div className='w-2/3 mx-auto bg-gray-100 rounded-lg p-6 shadow-md'>
@@ -34,16 +37,16 @@ const CartApp = () => {
                 <button className='mb-5 w-full bg-blue-500 rounded px-3 py-2 text-white'>Add item</button>
             </form>
             {/* show list items  */}
-            {Cart.length > 0? (
+            {cart.length > 0? (
                 <div>
-                {Cart.map((item) => (
-                    <div className='flex justify-between item-center bg-white rounded-md mb-5 px-3 py-2'>
+                {cart.map((item) => (
+                    <div key={item.name} className='flex justify-between item-center bg-white rounded-md mb-5 px-3 py-2'>
                         <p>{item.name}</p>
-                        <p>{item.price}</p>
+                        <p>{(item.price * item.quantity).toFixed(2)}</p>
 
                         <div className='flex bg-red-100 py-1 px-4 rounded-2xl'>
                             <button className='bg-red-400 px-3 rounded'>-</button>
-                            <span className='px-3'>1</span>
+                            <span className='px-3'>{item.quantity}</span>
                             <button className='bg-green-400 px-3 rounded'>+</button>
                         </div>
 
