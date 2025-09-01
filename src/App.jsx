@@ -1,16 +1,30 @@
+import { useState } from 'react'
 import './App.css'
-import PlayWithButthon from './components/PlayWithButthon';
+import Cart from './components/Cart'
+import Navbar from './components/Navbar'
+import APIFetch from './components/APIFetch';
+import Form from './components/Form';
+import FormState from './components/FormState';
+import HookForm from './components/HookForm';
+import CartApp from './cart/CartApp';
+
 
 
 
 function App() {
-  return (
-    <>
-    {/* <Alert color='info'></Alert>
-    <Button handleclick={handleclick} color='info' >My button</Button> */}
+  const [cartItems, setCartItems] = useState(['pr1', 'pr2', 'p3','p4']);
 
-    <PlayWithButthon></PlayWithButthon>
-    </>
+  const handleProductRemove = (item) => {
+    setCartItems(cartItems.filter(product => product != item));
+  };
+  return (
+    <div>
+      {/* <Navbar cartItemsCount={cartItems.length}></Navbar>
+      <Cart cartItems={cartItems} onClear={() => setCartItems([])} onRemove={handleProductRemove}></Cart> */}
+    {/* <APIFetch></APIFetch> */}
+    <CartApp></CartApp>
+    </div>
+
   )
 }
 
