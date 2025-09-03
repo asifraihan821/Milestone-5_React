@@ -1,10 +1,9 @@
-import Hero from "./Hero";
-import "./Home.css";
+import CaroeselSlide from "../../components/Carousel/CaroeselSlide";
 
 const Home = () => {
     return (
         <div>
-            <Hero></Hero>
+            <CaroeselSlide></CaroeselSlide>
         </div>
     );
 };
