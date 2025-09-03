@@ -1,9 +1,10 @@
+import Hero from "./Hero";
 import "./Home.css";
 
 const Home = () => {
     return (
         <div>
-            <h1>This is Homepage</h1>
+            <Hero></Hero>
         </div>
     );
 };
