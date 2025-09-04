@@ -1,9 +1,10 @@
-import CaroeselSlide from "../../components/Carousel/CaroeselSlide";
+import CaroeselSlide from "../../components/Carousel/Carousel/CaroeselSlide";
+import HeroCarousel from "../../components/Carousel/Carousel/HeroCarousel";
 
 const Home = () => {
     return (
         <div>
-            <CaroeselSlide></CaroeselSlide>
+            <HeroCarousel></HeroCarousel>
         </div>
     );
 };
