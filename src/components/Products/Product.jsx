@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
 import ProductItem from './ProductItem';
 import { Navigation } from 'swiper/modules';
 import { SwiperSlide, Swiper } from 'swiper/react';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
-import ErrorAlert from '../../components/ErrorAlert';
+import ErrorAlert from '../ErrorAlert';
 import apiClient from '../../services/api-client';
 
 const Product = () => {
