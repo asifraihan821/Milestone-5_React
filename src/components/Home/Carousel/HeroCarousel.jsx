@@ -11,7 +11,7 @@ import 'swiper/css/navigation';
 
 // import required modules
 import { Autoplay, Pagination, Navigation } from 'swiper/modules';
-import CaroeselSlide from './CaroeselSlide';
+import CaroeselSlide from '../../Home/Carousel/CaroeselSlide';
 import book from '../../../assets/images/book.png';
 import fashion from '../../../assets/images/fashion.png';
 import technology from '../../../assets/images/technology.png';

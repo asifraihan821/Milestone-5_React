@@ -1,5 +1,5 @@
-import bgImg from '../../assets/images/banner-image-bg.jpg';
-import bannerImg from '../../assets/images/banner-image3.png'
+import bgImg from '../../../assets/images/banner-image-bg.jpg';
+import bannerImg from '../../../assets/images/banner-image3.png'
 import DiscountTimer from './DiscountTimer';
 
 const DiscountSection = () => {
