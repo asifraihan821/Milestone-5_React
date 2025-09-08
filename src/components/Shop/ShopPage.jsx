@@ -11,8 +11,10 @@ const ShopPage = () => {
     const [priceRange, setPriceRange] = useState([0, 1000]);
     const [selectedCategory, setSelectedCategory] = useState("");
     const [searchQuery, setSearchQuery] = useState("");
+    const [sortOrder, setSortOrder] = useState("");
 
-    const {products, loading, totalpages} = useFetchProducts(currentPage, priceRange, selectedCategory,searchQuery);
+    const {products, loading, totalpages} = useFetchProducts(currentPage, priceRange, selectedCategory,searchQuery, sortOrder);
+
 
     const categories = useFetchCategories();
 
@@ -28,8 +30,15 @@ const ShopPage = () => {
     return (
         <div className='max-w-7xl mx-auto px-4 py-8'>
             <h1 className='text-3xl font-bold mb-8'>Shop Our Products</h1>
-            <FilterSection priceRange={priceRange} handlePriceChange={handlePriceChange} categories={categories} selectedCategory={selectedCategory} handleCategoryChange={setSelectedCategory} searchQuery={searchQuery} handleSearchQuery={setSearchQuery}></FilterSection>
-            <ProductList products={products} loading={loading}></ProductList>
+            <FilterSection 
+            priceRange={priceRange} 
+            handlePriceChange={handlePriceChange} categories={categories} 
+            selectedCategory={selectedCategory} handleCategoryChange={setSelectedCategory} searchQuery={searchQuery} 
+            handleSearchQuery={setSearchQuery} sortOrder={sortOrder}
+            handleSorting={setSortOrder}></FilterSection>
+            <ProductList 
+            products={products} 
+            loading={loading}></ProductList>
             <Pagination totalpages={totalpages} handlePageChange={setCurrentPage} currentPage={currentPage}></Pagination>
         </div>
     );
