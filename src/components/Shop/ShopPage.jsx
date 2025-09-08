@@ -1,48 +1,28 @@
-import React, { useEffect, useState } from 'react';
-import apiClient from '../../services/api-client';
-import ProductItem from '../Products/ProductItem';
+import React, { useState } from 'react';
+
 import ProductList from './ProductList';
 import Pagination from './Pagination';
+import useFetchProducts from '../../Hooks/useFetchProducts';
+import FilterSection from './FilterSection';
 
 const ShopPage = () => {
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [totalpages, setTotalPages] = useState(0);
     const [currentPage, setCurrentPage] = useState(1);
+    const [priceRange, setPriceRange] = useState([0, 1000]);
+    const {products, loading, totalpages} = useFetchProducts(currentPage);
 
-
-    useEffect(() => {
-        FetchProducts();
-    }, [currentPage])
-
-    /* const FetchProducts = () => {
-        apiClient
-        .get(`/products/?page=${currentPage}`)
-        .then((res) => {
-             setProducts(res.data.results)
-             setTotalPages(Math.ceil(res.data.count / res.data.results.length));
+    const handlePriceChange = (index, value) => {
+        setPriceRange((prev) => {
+            const newRange = [...prev];
+            newRange[index] = value;
+            return newRange;
         })
-        .catch((error) => console.log(error)
-        .finally(() => setLoading(false)))
-    } */
-
-    const FetchProducts = async () => {
-        setLoading(true)
-        try{
-            const response = await apiClient.get(`/products/?page=${currentPage}`);
-            const data = await response.data;
-
-            setProducts(data.results);
-            setTotalPages(Math.ceil(data.count / data.results.length))
-        }catch (error) {
-            console.log(error)
-        }finally {
-            setLoading(false)
-        }
-    };
+        setCurrentPage(1);
+    }
 
     return (
-        <div>
+        <div className='max-w-7xl mx-auto px-4 py-8'>
+            <h1 className='text-3xl font-bold mb-8'>Shop Our Products</h1>
+            <FilterSection priceRange={priceRange} handlePriceChange={handlePriceChange}></FilterSection>
             <ProductList products={products} loading={loading}></ProductList>
             <Pagination totalpages={totalpages} handlePageChange={setCurrentPage} currentPage={currentPage}></Pagination>
         </div>
