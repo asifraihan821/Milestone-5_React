@@ -1,7 +1,7 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import useAuthContext from "../Hooks/useAuthContext";
-import ErroAlert from "../components/ErrorAlert";
+import ErrorAlert from "../components/ErrorAlert";
 import { useState } from "react";
 
 const Register = () => {
@@ -22,7 +22,7 @@ const Register = () => {
       const response = await registerUser(data);
       if (response.success) {
         setSuccessMsg(response.message)
-        setTimeout(() => navigate("/login"), 3000);
+        setTimeout(() => navigate("/login"), 3000)
       }
     } catch (error) {
       console.log("Registration failed", error);
@@ -33,7 +33,7 @@ const Register = () => {
     <div className="flex min-h-screen items-center justify-center px-4 py-12 bg-base-200">
       <div className="card w-full max-w-md bg-base-100 shadow-xl">
         <div className="card-body">
-          {errorMsg && <ErroAlert error={errorMsg} />}
+          {errorMsg && <ErrorAlert error={errorMsg} />}
           {successMsg && (
             <div role="alert" className="alert alert-success">
               <svg

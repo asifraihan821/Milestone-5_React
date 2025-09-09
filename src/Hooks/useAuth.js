@@ -50,7 +50,7 @@ const useAuth = () => {
     const registerUser = async(userData) => {
         setErrorMsg("");
         try{
-            await apiClient.post("/auth/user/", userData)
+            await apiClient.post("/auth/users/", userData)
             return {success:true, message: "registration successful. Redirecting..."};
         }catch(error){
             if(error.response && error.response.data) {
