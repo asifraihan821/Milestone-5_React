@@ -5,6 +5,7 @@ import MainLayout from '../Layouts/MainLayout';
 import About from '../pages/About';
 import Shop from '../pages/Shop';
 import Login from '../pages/Login';
+import Register from '../pages/Register';
 
 
 const AppRoutes = () => {
@@ -15,6 +16,7 @@ const AppRoutes = () => {
                     }></Route>
                     <Route path='shop' element={<Shop></Shop>}></Route>
                     <Route path='login' element={<Login></Login>}></Route>
+                    <Route path='register' element={<Register></Register>}></Route>
                 </Route>
             </Routes>
 };
