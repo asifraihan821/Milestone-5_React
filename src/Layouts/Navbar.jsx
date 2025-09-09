@@ -3,7 +3,7 @@ import useAuthContext from "../Hooks/useAuthContext";
 
 
 const Navbar = () => {
-  const { user } = useAuthContext()
+  const { user,logoutUser } = useAuthContext()
   console.log( "from navbar",user);
     return (
         <div className="flex">
@@ -84,7 +84,7 @@ const Navbar = () => {
           </a>
         </li>
         <li><a>Settings</a></li>
-        <li><a>Logout</a></li>
+        <li><a onClick={logoutUser}>Logout</a></li>
       </ul>
     </div>
       </div>

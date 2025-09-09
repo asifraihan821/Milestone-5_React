@@ -45,7 +45,33 @@ const useAuth = () => {
             setErrorMsg( error.response.data?.detail);
         }
     };
-    return {user, errorMsg, loginUser};
+
+    //register user
+    const registerUser = async(userData) => {
+        setErrorMsg("");
+        try{
+            await apiClient.post("/auth/user/", userData)
+            return {success:true, message: "registration successful. Redirecting..."};
+        }catch(error){
+            if(error.response && error.response.data) {
+                const errorMessage = Object.values(error.response.data).flat().join("\n");
+            setErrorMsg(errorMessage);
+            return{success: false, message: errorMessage};
+            }
+            setErrorMsg("Registration Failed. Please try again!");
+             return{success: false, message: "Registration Failed. Please try again!"
+
+             };
+        }
+    }
+    //logout user
+    const logoutUser = () => {
+        setAuthTokens(null);
+        setUser(null);
+        localStorage.removeItem("authTokens");
+    }
+
+    return {user, errorMsg, loginUser, registerUser,logoutUser };
 }
 
 export default useAuth;
