@@ -1,0 +1,15 @@
+import { createContext } from "react";
+
+import useAuth from "../Hooks/useAuth";
+
+const AuthContext = createContext();
+
+export const AuthPovider = ({children}) => {
+    const allContext = useAuth();
+
+    return (
+        <AuthContext.Provider value={allContext}>{children}</AuthContext.Provider>
+    )
+}
+
+export default AuthContext;
