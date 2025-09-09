@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import useAuthContext from '../Hooks/useAuthContext';
+import ErrorAlert from '../components/ErrorAlert';
 
 const Login = () => {
     const {
@@ -9,15 +10,24 @@ const Login = () => {
         handleSubmit, 
         formState:{errors}} = useForm();
 
-    const {user,loginUser} = useAuthContext();
+    const navigate = useNavigate();
+    const { errorMsg,loginUser} = useAuthContext();
+    const [loading, setLoading] = useState(false);
 
     const onSubmit = async (data) => {
-        await loginUser(data);
+        setLoading(true);
+        try{
+            await loginUser(data);
+            navigate("/dashboard");
+        }catch(error) {
+            console.log("login failed", error);
+        }finally{setLoading(false)}
     } 
     return (
         <div className='flex min-h-screen items-center justify-center px-4 py-12 bg-base-200'>
             <div className='card w-full max-w-md bg-base-100 shadow-xl'>
                 <div className='card-body'>
+                    {errorMsg && <ErrorAlert error={errorMsg}></ErrorAlert>}
                     <h2 className='card-title text-2xl font-bold'> Sign in</h2>
                     <p className='text-base-content/70'>Enter your email and password to access your account</p>
                     <form onSubmit={handleSubmit(onSubmit)} className='space-y-4 mt-4'>
@@ -53,7 +63,7 @@ const Login = () => {
                              )}
                         </div>
 
-                        <button type='submit' className='btn btn-primary w-full'>Login</button>
+                        <button type='submit' className='btn btn-primary w-full' disabled={loading}>{loading ? "Loging In...":"LogIn"}</button>
 
                     </form>
 

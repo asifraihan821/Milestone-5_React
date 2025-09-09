@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import apiClient from "../services/api-client";
 
+
 const useAuth = () => {
     const [user, setUser] = useState(null);
+    const [errorMsg, setErrorMsg] = useState("");
 
     const getToken = () => {
         const token = localStorage.getItem("authTokens")
@@ -31,16 +33,19 @@ const useAuth = () => {
 
         //login user
     const loginUser = async(userData) => {
+        setErrorMsg("");
         try{
             const response = await apiClient.post("/auth/jwt/create/", userData
         );
         setAuthTokens(response.data);
         localStorage.setItem("authTokens", JSON.stringify(response.data));
+        //after login set user
+        await fetchUserProfile();
         }catch(error) {
-            console.log("login Error", error.data?.response);
+            setErrorMsg( error.response.data?.detail);
         }
     };
-    return {user, loginUser};
+    return {user, errorMsg, loginUser};
 }
 
 export default useAuth;

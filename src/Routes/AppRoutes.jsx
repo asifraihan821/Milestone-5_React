@@ -6,17 +6,26 @@ import About from '../pages/About';
 import Shop from '../pages/Shop';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
+import Dashboard from '../pages/Dashboard';
+import PrivateRoute from '../components/PrivateRoute';
 
 
 const AppRoutes = () => {
     return <Routes>
-                <Route element={<MainLayout></MainLayout>}>
-                    <Route path='/' element={<Home></Home>}></Route>
-                    <Route path='about' element={<About></About>
-                    }></Route>
-                    <Route path='shop' element={<Shop></Shop>}></Route>
-                    <Route path='login' element={<Login></Login>}></Route>
-                    <Route path='register' element={<Register></Register>}></Route>
+                <Route element={<MainLayout />}>
+                    <Route path='/' element={<Home />} />
+                    <Route path='about' element={<About />} />
+                    <Route path='shop' element={<Shop />} />
+                    <Route path='login' element={<Login />} />
+                    <Route path='register' element={<Register />} />
+                    <Route 
+                        path='dashboard' 
+                        element={
+                            <PrivateRoute>
+                                <Dashboard />
+                            </PrivateRoute>
+                        }
+                    />
                 </Route>
             </Routes>
 };

@@ -4,6 +4,7 @@ import useAuthContext from "../Hooks/useAuthContext";
 
 const Navbar = () => {
   const { user } = useAuthContext()
+  console.log( "from navbar",user);
     return (
         <div className="flex">
             <div className="navbar bg-base-100 shadow-sm">
