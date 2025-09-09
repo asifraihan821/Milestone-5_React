@@ -1,14 +1,70 @@
+import React from 'react';
+import { useForm } from 'react-hook-form';
+import { Link } from 'react-router';
 import useAuthContext from '../Hooks/useAuthContext';
 
 const Login = () => {
-    const {loginUser} = useAuthContext();
+    const {
+        register, 
+        handleSubmit, 
+        formState:{errors}} = useForm();
+
+    const {user,loginUser} = useAuthContext();
+
+    const onSubmit = async (data) => {
+        await loginUser(data);
+    } 
     return (
-        <div>
-            <h1>this is login page</h1>
-            <button 
-            onClick={() => loginUser("admin@gmail.com", "1234")}
-            className='px-1 py-1 bg-secondary rounded text-white'
-            >Click to login</button>
+        <div className='flex min-h-screen items-center justify-center px-4 py-12 bg-base-200'>
+            <div className='card w-full max-w-md bg-base-100 shadow-xl'>
+                <div className='card-body'>
+                    <h2 className='card-title text-2xl font-bold'> Sign in</h2>
+                    <p className='text-base-content/70'>Enter your email and password to access your account</p>
+                    <form onSubmit={handleSubmit(onSubmit)} className='space-y-4 mt-4'>
+                        <div className='form-control'>
+                            <label className='label' htmlFor="email">
+                                <span className='label-text'>Email</span>
+                            </label>
+                            <input 
+                            id='email'
+                            type="email"
+                            placeholder='name@example.com'
+                            className={`input input-bordered w-full ${errors.email? "input-error": ""}`}
+                            {...register("email", {required:"Email is required"})}
+                             />
+                             {errors.email && (
+                                <span className='label-text-alt text-error'> {errors.email.message}</span>
+                             )}
+                        </div>
+
+                        <div className='form-control'>
+                            <label className='label' htmlFor="password">
+                                <span className='label-text'>Password</span>
+                            </label>
+                            <input 
+                            id='password'
+                            type="password"
+                            placeholder='********'
+                            className={`input input-bordered w-full ${errors.email ? "input-error":""}`}
+                            {...register("password", {required:"password is required"})}
+                             />
+                             {errors.password && (
+                                <span className='label-text-alt text-error'>{errors.password.message}</span>
+                             )}
+                        </div>
+
+                        <button type='submit' className='btn btn-primary w-full'>Login</button>
+
+                    </form>
+
+                    <div>
+                        <p>
+                            Don't have an account?{" "}
+                            <Link to="/register" className='link link-primary'>Sign Up</Link>
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 };

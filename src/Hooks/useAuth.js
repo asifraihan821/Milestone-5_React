@@ -12,11 +12,9 @@ const useAuth = () => {
     const [authTokens, setAuthTokens] = useState(getToken());
 
         //login user
-    const loginUser = async(email, password) => {
-        const response = await apiClient.post("/auth/jwt/create/", {
-            email,
-            password,
-        });
+    const loginUser = async(userData) => {
+        const response = await apiClient.post("/auth/jwt/create/", userData
+        );
         console.log(response.data);
     }
     return {user, loginUser};
