@@ -51,7 +51,7 @@ const useAuth = () => {
         setErrorMsg("");
         try{
             await apiClient.post("/auth/users/", userData)
-            return {success:true, message: "registration successful. Redirecting..."};
+            return {success:true, message: "registration successful.Check your email. Redirecting..."};
         }catch(error){
             if(error.response && error.response.data) {
                 const errorMessage = Object.values(error.response.data).flat().join("\n");
