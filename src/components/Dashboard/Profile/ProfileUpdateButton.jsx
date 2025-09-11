@@ -6,7 +6,7 @@ const ProfileUpdateButton = ({ isEditing,  setIsEditing}) => {
             {isEditing ? (
             <div className='space-x-4'>
                 <button
-                type='button'
+                type='submit'
                 className='btn btn-primary px-8' 
                 >
                 Save Changes
