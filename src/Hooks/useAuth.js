@@ -17,6 +17,16 @@ const useAuth = () => {
         if (authTokens) fetchUserProfile();
     }, [authTokens])
 
+    const handleApiError = (error, defaultMessage="Something went wrong? try again.") => { 
+        if(error.response && error.response.data) {
+                const errorMessage = Object.values(error.response.data).flat().join("\n");
+            setErrorMsg(errorMessage);
+            return{success: false, message: errorMessage};
+            }
+            setErrorMsg(defaultMessage);
+             return{success: false, message: defaultMessage};
+    }
+
     ///fetch user profile
     const fetchUserProfile = async () => {
         try{
@@ -35,9 +45,9 @@ const useAuth = () => {
     const updateUserProfile = async(data) => {
         setErrorMsg("")
         try{
-            apiClient.put("/auth/users/me/", data, {headers: {Authorization: `JWT ${authTokens.access}`}})
+            await apiClient.put("/auth/users/me/", data, {headers: {Authorization: `JWT ${authTokens.access}`}})
         }catch(error){
-            console.log(error);
+            return handleApiError(error);
         }
     }
 
@@ -64,17 +74,20 @@ const useAuth = () => {
             await apiClient.post("/auth/users/", userData)
             return {success:true, message: "registration successful.Check your email. Redirecting..."};
         }catch(error){
-            if(error.response && error.response.data) {
-                const errorMessage = Object.values(error.response.data).flat().join("\n");
-            setErrorMsg(errorMessage);
-            return{success: false, message: errorMessage};
-            }
-            setErrorMsg("Registration Failed. Please try again!");
-             return{success: false, message: "Registration Failed. Please try again!"
-
-             };
+            return handleApiError(error, "Registration failed. Try Again");
         }
     }
+
+    // Change password
+    const changePassword = async(data) => {
+        setErrorMsg("");
+        try{
+            await apiClient.post("/auth/users/set_password/", data, {headers: {Authorization: `JWT ${authTokens.access}`},})
+        }catch(error) {
+            return handleApiError(error);
+        }
+    }
+
     //logout user
     const logoutUser = () => {
         setAuthTokens(null);
@@ -82,7 +95,7 @@ const useAuth = () => {
         localStorage.removeItem("authTokens");
     }
 
-    return {user, errorMsg, loginUser, registerUser,logoutUser,updateUserProfile };
+    return {user, errorMsg, loginUser, registerUser,logoutUser,updateUserProfile,changePassword };
 }
 
 export default useAuth;

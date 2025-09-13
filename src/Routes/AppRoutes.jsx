@@ -10,6 +10,7 @@ import PrivateRoute from "../components/PrivateRoute";
 import ActivateAccount from "../components/Registrarion/ActivateAccount";
 import DashboardLayout from "../Layouts/DashboardLayout";
 import Profile from "../pages/Profile";
+import ProductDetail from "../pages/ProductDetail";
 
 const AppRoutes = () => {
   return (
@@ -22,7 +23,7 @@ const AppRoutes = () => {
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
         <Route path="activate/:uid/:token" element={<ActivateAccount />} />
-
+        <Route path="shop/:id" element={<ProductDetail/>} />
         
         {/* private routes */}
       </Route>
