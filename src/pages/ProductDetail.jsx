@@ -10,6 +10,7 @@ const ProductDetail = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(false);
   const { productId } = useParams();
+ 
 
   useEffect(() => {
     setLoading(true);

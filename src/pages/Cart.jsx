@@ -3,12 +3,12 @@ import { useEffect } from 'react';
 import useCartContext from '../Hooks/useCartContext';
 
 const Cart = () => {
-    const {createCart} = useCartContext()
+    const {cart , createOrGetCart} = useCartContext()
 
-    useEffect(() => {createCart()}, [])
+    useEffect(() => {createOrGetCart()}, [])
     return (
         <div>
-            This is Cart page
+           {JSON.stringify(cart)}
         </div>
     );
 };
