@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import apiClient from '../services/api-client';
+import { useCallback, useState } from 'react';
 import authApiClient from '../services/auth-api-client';
 
 const useCart = () => {
@@ -9,7 +8,7 @@ const useCart = () => {
     const [cartId, setCartId] = useState(() => localStorage.getItem("cartId"))
     //Create a new cart
 
-    const createOrGetCart = async() => {
+    const createOrGetCart = useCallback(async() => {
         try{
             console.log(authToken);
             const response = await authApiClient.post("/carts/");
@@ -22,19 +21,19 @@ const useCart = () => {
         } catch (error) {
             console.log(error);
         }
-    }
+    }, [authToken, cartId]);
 
     //add items to the cart
-    const AddCartItems = async (product_id, quantity) => {
+    const AddCartItems = useCallback(async (product_id, quantity) => {
         if(!cartId) await createOrGetCart();
         try{
-            const response = await apiClient.post(`/carts/${cartId}/items/`, {product_id, quantity,
+            const response = await authApiClient.post(`/carts/${cartId}/items/`, {product_id, quantity,
             });
             return response.data;
         }catch(error) {
             console.log("Error Adding items", error);
         }
-    }
+    }, [cartId, createOrGetCart]);
 
     return {cart, createOrGetCart,AddCartItems };
 };
