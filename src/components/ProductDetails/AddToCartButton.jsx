@@ -32,13 +32,16 @@ const AddToCartButton = ({product}) => {
         console.log(error);
         setIsAdding(false);
       }
-    }
+    };
+
+
   return (
     <div className="space-y-4">
       <div className="join">
         <button onClick={DecreaseQuantity} disabled={quantity <= 1} className="btn btn-outline join-item">
           <FaMinus className="h-4 w-4" />
         </button>
+
         <input
           type="number"
           value={quantity}
@@ -46,11 +49,12 @@ const AddToCartButton = ({product}) => {
           max={product.stock}
           className="input input-bordered join-item w-16 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
+
         <button  disabled={quantity>= product.stock} onClick={IncreaseQuantity} className="btn btn-outline join-item">
           <FaPlus className="h-4 w-4" />
         </button>
       </div>
-      <button className="btn btn-primary w-full" onClick={addToCart} disabled={isAdded || isAdding || product.stock === 0 }>
+      <button className="btn btn-primary w-full" onClick={addToCart} disabled={isAdding || isAdded || product.stock === 0}>
         {isAdding ? (
             <span className="flex items-center">
                 <span className="loading loading-spinner loading-sm mr-2" >
@@ -58,7 +62,6 @@ const AddToCartButton = ({product}) => {
           Adding...
         </span>
         ) : isAdded ? (
-
         <span className="flex items-center">
           <FaCheck className="mr-2 h-4 w-4" />
           Added To Cart
