@@ -8,28 +8,49 @@ const useCart = () => {
     const [cartId, setCartId] = useState(() => localStorage.getItem("cartId"))
     const [loading, setLoading] = useState(false);
 
-
-    //Create a new cart
-    const createOrGetCart = useCallback(async () => {
+     // Crate a new cart
+  const createOrGetCart = useCallback(async () => {
     setLoading(true);
     try {
-        let response;
-        if (cartId) {
-            // আগের কার্ট থাকলে সেটা আনো
-            response = await authApiClient.get(`/carts/${cartId}/`);
-        } else {
-            // না থাকলে নতুন কার্ট বানাও
-            response = await authApiClient.post("/carts/");
-            localStorage.setItem("cartId", response.data.id);
-            setCartId(response.data.id);
-        }
-        setCart(response.data);
+      console.log(authToken);
+      const response = await authApiClient.post("/carts/");
+      if (!cartId) {
+        localStorage.setItem("cartId", response.data.id);
+        setCartId(response.data.id);
+      }
+      setCart(response.data);
     } catch (error) {
-        console.log("Cart fetch/create error:", error);
+
+
+
+        
+      console.log(error);
     } finally {
-        setLoading(false);
+      setLoading(false);
     }
-}, [authToken, cartId]);
+  }, [authToken, cartId]);
+
+    //Create a new cart
+//     const createOrGetCart = useCallback(async () => {
+//     setLoading(true);
+//     try {
+//         let response;
+//         if (cartId) {
+//             // get if the previous cart exist
+//             response = await authApiClient.get(`/carts/${cartId}/`);
+//         } else {
+//             // either create new
+//             response = await authApiClient.post("/carts/");
+//             localStorage.setItem("cartId", response.data.id);
+//             setCartId(response.data.id);
+//         }
+//         setCart(response.data);
+//     } catch (error) {
+//         console.log(error);
+//     } finally {
+//         setLoading(false);
+//     }
+// }, [authToken, cartId]);
 
 
     //add items to the cart
@@ -78,7 +99,7 @@ useEffect(() => {
     initializeCart();
 }, [createOrGetCart])
 
-    return {cart,loading, createOrGetCart,AddCartItems, UpdateCartItemQuantity, deleteCartItems, };
+    return {cart,loading,cartId, createOrGetCart,AddCartItems, UpdateCartItemQuantity, deleteCartItems, };
 };
 
 export default useCart;

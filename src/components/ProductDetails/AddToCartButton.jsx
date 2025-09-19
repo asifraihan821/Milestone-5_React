@@ -47,6 +47,7 @@ const AddToCartButton = ({product}) => {
           value={quantity}
           min={1}
           max={product.stock}
+          readOnly
           className="input input-bordered join-item w-16 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
 
