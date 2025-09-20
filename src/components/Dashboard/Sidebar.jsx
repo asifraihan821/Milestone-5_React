@@ -2,7 +2,6 @@
 import {   FiBarChart2,
   FiPackage,
   FiPlusCircle,
-  FiShoppingBag,
   FiShoppingCart,
   FiStar,
   FiTag,
@@ -13,6 +12,7 @@ import useAuthContext from "../../Hooks/useAuthContext";
 
 const Sidebar = () => {
   const { user } = useAuthContext();
+  console.log(user);
 
   const customerMenus = [
     { to: "/dashboard", icon: FiBarChart2, label: "Dashboard" },
@@ -71,5 +71,4 @@ const Sidebar = () => {
     </div>
   );
 };
-
 export default Sidebar;

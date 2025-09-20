@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const apiClient = axios.create({
-    baseURL: "https://phimart-sigma.vercel.app/api/v1/",
+    baseURL: "https://django-rest-framework-eosin.vercel.app/api/v1/",
 });
 
 export default apiClient;
