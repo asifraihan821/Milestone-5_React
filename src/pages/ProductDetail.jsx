@@ -10,18 +10,13 @@ const ProductDetail = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(false);
   const { productId } = useParams();
- 
 
   useEffect(() => {
     setLoading(true);
     apiClient.get(`/products/${productId}/`).then((res) => {
-        console.log(productId);
       setProduct(res.data);
-    }).catch((err) => {
-        console.error("Error Fethcing product:",err);
-        setProduct(null);
-    }).finally(() => {
-        setLoading(false);
+      console.log(res.data);
+      setLoading(false);
     });
   }, [productId]);
 

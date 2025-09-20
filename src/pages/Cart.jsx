@@ -6,31 +6,31 @@ import CartSummary from "../components/Cart/CartSummary";
 const Cart = () => {
   const {
     cart,
-    loading,
     cartId,
+    loading,
     createOrGetCart,
-    UpdateCartItemQuantity,
+    updateCartItemQuantity,
     deleteCartItems,
   } = useCartContext();
 
-  const [localCart, setLocalCart] = useState(cart || { items: [] });
+  const [localCart, setLocalCart] = useState(cart);
 
   useEffect(() => {
     if (!cart && !loading) createOrGetCart();
-  }, [cart, loading, createOrGetCart]);
+  }, [createOrGetCart, cart, loading]);
 
   useEffect(() => {
     setLocalCart(cart);
   }, [cart]);
 
   if (loading) return <p>Loading...</p>;
-  if (!localCart || !localCart.items) return <p>no cart found</p>;
+  if (!localCart) return <p>No Cart Found</p>;
 
   const handleUpdateQuantity = async (itemId, newQuantity) => {
-    const pervLocalCartCopy = localCart; //store a copy of localCart;
+    const prevLocalCartCopy = localCart; // store a copy of localCart
 
-    setLocalCart((pervLocalCart) => {
-      const updatedItems = pervLocalCart.items.map((item) =>
+    setLocalCart((prevLocalCart) => {
+      const updatedItmes = prevLocalCart.items.map((item) =>
         item.id === itemId
           ? {
               ...item,
@@ -39,30 +39,33 @@ const Cart = () => {
             }
           : item
       );
+
       return {
-        ...pervLocalCart,
-        items: updatedItems,
-        total_price: updatedItems.reduce(
+        ...prevLocalCart,
+        items: updatedItmes,
+        total_price: updatedItmes.reduce(
           (sum, item) => sum + item.total_price,
           0
         ),
       };
     });
+
     try {
-      await UpdateCartItemQuantity(itemId, newQuantity);
+      await updateCartItemQuantity(itemId, newQuantity);
     } catch (error) {
       console.log(error);
-      setLocalCart(pervLocalCartCopy); //rollback to previous state if api fails
+      setLocalCart(prevLocalCartCopy); // Rollback to previous state if API fails
     }
   };
 
   const handleRemoveItem = async (itemId) => {
-    setLocalCart((pervLocalCart) => {
-      const updatedItems = pervLocalCart.items.filter(
+    setLocalCart((prevLocalCart) => {
+      const updatedItems = prevLocalCart.items.filter(
         (item) => item.id != itemId
       );
+
       return {
-        ...pervLocalCart,
+        ...prevLocalCart,
         items: updatedItems,
         total_price: updatedItems.reduce(
           (sum, item) => sum + item.total_price,
@@ -70,6 +73,7 @@ const Cart = () => {
         ),
       };
     });
+
     try {
       await deleteCartItems(itemId);
     } catch (error) {
@@ -78,7 +82,7 @@ const Cart = () => {
   };
 
   return (
-    <div className="container mx-auto px-4 py-4">
+    <div className="container mx-auto px-4 py-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
           <Suspense fallback={<p>Loading...</p>}>
@@ -86,7 +90,7 @@ const Cart = () => {
               items={localCart.items}
               handleUpdateQuantity={handleUpdateQuantity}
               handleRemoveItem={handleRemoveItem}
-            ></CartItemList>
+            />
           </Suspense>
         </div>
         <div>
@@ -100,5 +104,6 @@ const Cart = () => {
     </div>
   );
 };
+
 
 export default Cart;

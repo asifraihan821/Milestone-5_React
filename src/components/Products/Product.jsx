@@ -9,19 +9,20 @@ import ErrorAlert from '../ErrorAlert';
 import apiClient from '../../services/api-client';
 
 const Product = () => {
-    const [products, setProducts] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState('');
+  const [products, setProducts] = useState([]);
+  const [isLoading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-    useEffect(() => {
-        setIsLoading(true);
-        apiClient
-        .get("/products/")         //direct local host theke data newa hocche]
-        .then((res) => setProducts(res.data.results))
-        .catch((err) => setError(err.message))
-        .finally(() => setIsLoading(false))
-    }, []);
-    return (
+  useEffect(() => {
+    setLoading(true);
+    apiClient
+      .get("/products/")
+      .then((res) => setProducts(res.data.results))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  return (
     <section className="bg-gray-50">
       <div className="py-12 px-4 max-w-7xl mx-auto">
         <div className="flex justify-between items-center px-4 md:px-8 mb-4">
@@ -68,7 +69,7 @@ const Product = () => {
         )}
       </div>
     </section>
-    );
+  );
 };
 
 export default Product;
