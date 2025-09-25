@@ -4,6 +4,7 @@ import authApiClient from '../../services/auth-api-client';
 import { useEffect, useState } from 'react';
 import ReviewList from './ReviewList';
 import useAuthContext from '../../Hooks/useAuthContext';
+import apiClient from '../../services/api-client';
 
 const ReviewSection = () => {
   const { productId } = useParams();
@@ -17,7 +18,8 @@ const ReviewSection = () => {
   const fetchReviews = async () => {
     setLoading(true);
     try {
-      const res = await authApiClient.get(`/products/${productId}/reviews/`);
+      const res = await apiClient.get(`/products/${productId}/reviews/`);
+      console.log(res.data);
       setReviews(res.data);
     } catch (error) {
       console.log("Error fetching reviews", error);
@@ -49,9 +51,8 @@ const ReviewSection = () => {
     checkUserPermission();
     fetchReviews();
   }, []);
-
-    return (
-            <div className="space-y-8 mt-10 max-w-5xl mx-auto px-4">
+  return (
+    <div className="space-y-8 mt-10 max-w-5xl mx-auto px-4">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-bold">Customer Reviews</h2>
         <div className="badge badge-lg">
