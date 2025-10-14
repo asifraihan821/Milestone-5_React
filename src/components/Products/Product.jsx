@@ -41,7 +41,7 @@ const Product = () => {
           </div>
         )}
 
-        {error && <ErroAlert error={error} />}
+        {error && <ErrorAlert error={error} />}
         {/* Product Slider  */}
         {!isLoading && !error && products.length > 0 && (
           <Swiper

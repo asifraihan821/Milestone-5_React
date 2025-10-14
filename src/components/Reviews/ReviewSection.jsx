@@ -15,6 +15,7 @@ const ReviewSection = () => {
   const [editingId, setEditingId] = useState(null);
   const { user } = useAuthContext();
 
+
   const fetchReviews = async () => {
     setLoading(true);
     try {
@@ -46,6 +47,25 @@ const ReviewSection = () => {
       console.log(error);
     }
   };
+
+  const handleUpdateReview = async (reviewId) => {
+    try{
+      await authApiClient.put(`/products/${productId}/reviews/${reviewId}/`, editReview);
+      setEditingId(null);
+      fetchReviews();
+    }catch(error) {
+      console.log(error);
+    }
+  }
+
+  const handleDeleteReview = async (reviewId) => {
+    try{
+      await authApiClient.delete(`/products/${productId}/reviews/${reviewId}/`);
+      fetchReviews();
+    }catch(error) {
+      console.log(error);
+    }
+  }
 
   useEffect(() => {
     checkUserPermission();
@@ -91,6 +111,8 @@ const ReviewSection = () => {
           setEditReview={setEditReview}
           editingId={editingId}
           setEditingId={setEditingId}
+          handleUpdateReview = {handleUpdateReview}
+          handleDeleteReview = {handleDeleteReview}
         />
       )}
     </div>
